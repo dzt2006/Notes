@@ -696,3 +696,6 @@ print("预测类别：", iris.target_names[prediction[0]])
 具体评分以本机实际运行输出为准，不需要死记准确率的数字。
 
 ---
+
+
+
