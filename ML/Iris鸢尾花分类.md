@@ -1,6 +1,6 @@
 <h2 align="center">Iris 第一阶段：分类入门与模型训练</h2>
 
-## 1. 这段代码要完成什么
+##### 1. 这段代码要完成什么
 
 本教程只完成一件事：**根据一朵鸢尾花的四个数值特征，预测它属于哪一种鸢尾花。**
 
@@ -23,7 +23,7 @@
 
 ---
 
-## 2. 先认识 Iris 数据集
+##### 2. 先认识 Iris 数据集
 
 Iris 是 `sklearn` 自带的经典练习数据集，不需要下载 CSV 文件。
 
@@ -51,9 +51,9 @@ y：150 个数字标签，保存每朵花的真实类别
 
 ---
 
-## 3. 整体代码流程
+##### 3. 整体代码流程
 
-先把整个过程看成八个动作：
+先把整个过程概括为下面这条流程：
 
 ```text
 导入工具
@@ -77,7 +77,7 @@ y：150 个数字标签，保存每朵花的真实类别
 
 ---
 
-## 4. 第一步：导入需要的工具
+##### 4. 第一步：导入需要的工具
 
 ```python
 import pandas as pd
@@ -89,7 +89,7 @@ from sklearn.linear_model import LogisticRegression
 from sklearn.metrics import accuracy_score, classification_report
 ```
 
-### 每一行分别有什么作用
+##### 每一行分别有什么作用
 
 | 代码                      | 作用                            |
 | ----------------------- | ----------------------------- |
@@ -102,31 +102,9 @@ from sklearn.metrics import accuracy_score, classification_report
 | `accuracy_score`        | 计算分类准确率                       |
 | `classification_report` | 输出更详细的分类评价结果                  |
 
-### `as pd` 是什么意思
-
-```python
-import pandas as pd
-```
-
-它表示导入 pandas，并用更短的名字 `pd` 代替它。因此后面可以写：
-
-```python
-pd.DataFrame(...)
-```
-
-而不用每次写：
-
-```python
-pandas.DataFrame(...)
-```
-
-### 导入代码需要背吗
-
-不需要逐个硬背。初学时先知道每个工具负责什么，实际编程时可以复制导入部分。真正需要熟悉的是后面的数据处理顺序，以及 `fit` 和 `predict`。
-
 ---
 
-## 5. 第二步：读取 Iris 数据
+##### 5. 第二步：读取 Iris 数据
 
 ```python
 iris = load_iris()
@@ -163,7 +141,7 @@ print(iris.target_names)
 
 ---
 
-## 6. 第三步：整理成 pandas 表格
+##### 6. 第三步：整理成 pandas 表格
 
 ```python
 df = pd.DataFrame(
@@ -174,7 +152,7 @@ df = pd.DataFrame(
 df["target"] = iris.target
 ```
 
-### 第一句：创建特征表格
+##### 第一句：创建特征表格
 
 ```python
 df = pd.DataFrame(iris.data, columns=iris.feature_names)
@@ -187,7 +165,7 @@ df = pd.DataFrame(iris.data, columns=iris.feature_names)
 
 `df` 是 DataFrame 的常用变量名，可以理解为一张带有行号和列名的表格。
 
-### 第二句：加入正确答案
+##### 第二句：加入正确答案
 
 ```python
 df["target"] = iris.target
@@ -195,9 +173,9 @@ df["target"] = iris.target
 
 这行代码新增名为 `target` 的一列，保存每朵花的真实类别。
 
-此时表格有五行四列特征加一列目标，总共是 **150 行、5 列**。
+此时表格包含四列特征和一列目标，总共是 **150 行、5 列**。
 
-### 查看表格
+##### 查看表格
 
 ```python
 print(df.head())
@@ -207,7 +185,7 @@ print(df.shape)
 - `head()`：默认查看前 5 行；
 - `shape`：查看表格的行数和列数。
 
-表格开头类似：
+表格开头的内容类似：
 
 ```text
    sepal length (cm)  sepal width (cm)  petal length (cm)  petal width (cm)  target
@@ -220,14 +198,14 @@ print(df.shape)
 
 ---
 
-## 7. 第四步：分出特征 X 和目标 y
+##### 7. 第四步：分出特征 X 和目标 y
 
 ```python
 X = df.drop(columns=["target"])
 y = df["target"]
 ```
 
-### 为什么要把它们分开
+##### 为什么要把它们分开
 
 模型需要明确区分两类信息：
 
@@ -241,7 +219,7 @@ X = 花萼长度、花萼宽度、花瓣长度、花瓣宽度
 y = 鸢尾花类别
 ```
 
-### `drop` 做了什么
+##### `drop` 做了什么
 
 ```python
 X = df.drop(columns=["target"])
@@ -251,7 +229,7 @@ X = df.drop(columns=["target"])
 
 这里的 `drop` 默认返回一个新表格，不会把原来的 `df` 改掉。因此，`df` 中仍然保留 `target` 列。
 
-### `y` 是什么
+##### `y` 是什么
 
 ```python
 y = df["target"]
@@ -275,7 +253,7 @@ print(X.columns)
 
 ---
 
-## 8. 第五步：划分训练集和测试集
+##### 8. 第五步：划分训练集和测试集
 
 ```python
 X_train, X_test, y_train, y_test = train_test_split(
@@ -287,13 +265,13 @@ X_train, X_test, y_train, y_test = train_test_split(
 )
 ```
 
-### 为什么需要训练集和测试集
+##### 为什么需要训练集和测试集
 
 训练集用于让模型学习；测试集不参与训练，用来模拟模型面对新数据时的表现。
 
 如果只检查模型在训练数据上的表现，就无法判断它是不是仅仅记住了训练答案。
 
-### 左边四个变量分别是什么
+##### 等号左边的四个变量分别是什么
 
 | 变量        | 含义         |
 | --------- | ---------- |
@@ -314,11 +292,11 @@ X_train, y_train
 X_test, y_test
 ```
 
-注意左右顺序不能随意调换：`train_test_split` 会按照 `X_train、X_test、y_train、y_test` 的顺序返回结果。
+注意等号左边四个变量的顺序不能随意调换：`train_test_split` 会按照 `X_train、X_test、y_train、y_test` 的顺序返回结果。
 
-### 三个参数分别是什么
+##### 三个参数分别是什么
 
-#### `test_size=0.2`
+##### `test_size=0.2`
 
 表示把 20% 的数据作为测试集，剩余 80% 作为训练集。
 
@@ -329,30 +307,30 @@ Iris 一共有 150 条数据，因此：
 测试集：150 × 20% = 30 条
 ```
 
-#### `random_state=42`
+##### `random_state=42`
 
 划分过程带有随机性。设置 `random_state` 后，每次运行都会得到相同的划分结果，方便练习和复现。
 
 数字 `42` 没有特殊含义，改成其他整数也可以；重要的是在需要复现实验时保持它不变。
 
-#### `stratify=y`
+##### `stratify=y`
 
 表示分层抽样，让训练集和测试集尽量保持相同的类别比例。
 
 Iris 有三种花，每种各占三分之一。使用 `stratify=y` 后，训练集和测试集中的类别比例也会比较均衡。
 
-### 查看划分结果
+##### 查看划分结果
 
 ```python
 print(X_train.shape)
 print(X_test.shape)
 ```
 
-结果应分别体现 120 条训练数据和 30 条测试数据，每条数据仍有 4 个特征。
+输出分别对应 120 条训练数据和 30 条测试数据，每条数据仍有 4 个特征。
 
 ---
 
-## 9. 第六步：建立模型流水线
+##### 9. 第六步：建立模型流水线
 
 ```python
 model = make_pipeline(
@@ -373,7 +351,7 @@ LogisticRegression 分类
 输出预测类别
 ```
 
-### 什么是 `make_pipeline`
+##### 什么是 `make_pipeline`
 
 `make_pipeline` 会把多个步骤按顺序连接起来。
 
@@ -395,7 +373,7 @@ model.predict(...)
 
 这样就不用手动分别调用标准化和分类模型。
 
-### `StandardScaler()` 是做什么的
+##### `StandardScaler()` 是做什么的
 
 不同特征的数值范围和波动程度可能不同。标准化会把特征转换到更适合当前模型处理的数值尺度。
 
@@ -408,15 +386,15 @@ LogisticRegression：完成分类
 
 目前不需要推导标准化公式。
 
-### `LogisticRegression(max_iter=1000)` 是什么
+##### `LogisticRegression(max_iter=1000)` 是什么
 
-虽然名称中有“Regression”，但 `LogisticRegression` 在 sklearn 中是常用的**分类模型**。
+虽然名称中有 `Regression`，但 `LogisticRegression` 在 sklearn 中是常用的**分类模型**。
 
 `max_iter=1000` 表示允许模型进行较多的迭代计算，给模型足够机会完成训练。它可以减少因默认迭代次数不足而出现的收敛警告。
 
 ---
 
-## 10. 第七步：训练模型
+##### 10. 第七步：训练模型
 
 ```python
 model.fit(X_train, y_train)
@@ -434,14 +412,14 @@ model.fit(X_train, y_train)
 2. 使用处理后的训练数据训练逻辑回归模型；
 3. 把训练好的状态保存在 `model` 中。
 
-### 为什么传入两个参数
+##### 为什么传入两个参数
 
 - 第一个参数 `X_train`：模型看到的特征；
 - 第二个参数 `y_train`：这些特征对应的真实答案。
 
 测试集不能放在这里，因为测试集要留到最后评估。
 
-固定记忆：
+可以记成：
 
 ```python
 模型.fit(训练特征, 训练答案)
@@ -449,7 +427,7 @@ model.fit(X_train, y_train)
 
 ---
 
-## 11. 第八步：预测测试集
+##### 11. 第八步：预测测试集
 
 ```python
 y_pred = model.predict(X_test)
@@ -477,7 +455,7 @@ y_test：测试集的真实答案
 y_pred：模型对测试集的预测答案
 ```
 
-固定记忆：
+可以记成：
 
 ```python
 预测结果 = 模型.predict(需要预测的特征)
@@ -485,9 +463,9 @@ y_pred：模型对测试集的预测答案
 
 ---
 
-## 12. 第九步：评估预测结果
+##### 12. 第九步：评估预测结果
 
-### 计算准确率
+##### 计算准确率
 
 ```python
 print("准确率：", accuracy_score(y_test, y_pred))
@@ -513,7 +491,7 @@ print("准确率：", accuracy_score(y_test, y_pred))
 accuracy_score(真实答案, 预测答案)
 ```
 
-### 输出分类报告
+##### 输出分类报告
 
 ```python
 print(
@@ -543,9 +521,9 @@ print(
 
 ---
 
-## 13. 第十步：预测一朵新花
+##### 13. 第十步：预测一朵新花
 
-### 构造一行新数据
+##### 构造一行新数据
 
 ```python
 new_flower = pd.DataFrame(
@@ -563,7 +541,7 @@ new_flower = pd.DataFrame(
 | 1.4 | 花瓣长度 |
 | 0.2 | 花瓣宽度 |
 
-### 为什么使用两层中括号
+##### 为什么使用两层中括号
 
 ```python
 [[5.1, 3.5, 1.4, 0.2]]
@@ -577,7 +555,7 @@ new_flower = pd.DataFrame(
 
 如果只写一层中括号，pandas 对数据结构的理解可能不同，不利于明确表达“一行四列”。
 
-### 为什么写 `columns=X.columns`
+##### 为什么写 `columns=X.columns`
 
 ```python
 columns=X.columns
@@ -585,7 +563,7 @@ columns=X.columns
 
 它会直接复用训练数据的四个列名和顺序，避免新数据列名不一致或顺序写错。
 
-### 进行预测
+##### 进行预测
 
 ```python
 prediction = model.predict(new_flower)
@@ -605,7 +583,7 @@ prediction[0]
 
 取出数组中的第一个预测结果。
 
-### 把数字转换成花名
+##### 把数字转换成花名
 
 ```python
 print("预测类别：", iris.target_names[prediction[0]])
@@ -633,7 +611,7 @@ setosa
 
 ---
 
-## 14. 完整可运行代码
+##### 14. 完整可运行代码
 
 ```python
 import pandas as pd
@@ -707,7 +685,7 @@ prediction = model.predict(new_flower)
 print("预测类别：", iris.target_names[prediction[0]])
 ```
 
-运行后应看到：
+运行后，终端会依次显示：
 
 1. 数据形状和前五行；
 2. 训练集、测试集形状；
@@ -716,3 +694,5 @@ print("预测类别：", iris.target_names[prediction[0]])
 5. 新样本的预测类别名称。
 
 具体评分以本机实际运行输出为准，不需要死记准确率的数字。
+
+---
