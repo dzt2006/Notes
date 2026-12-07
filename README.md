@@ -42,6 +42,18 @@ git commit -m "改动说明"
 git push
 ```
 
+##### 配置环境（conda）
+
+```bash
+conda create -n py314 python=3.14 -y
+
+conda activate py314
+
+pip install -i https://mirrors.aliyun.com/pypi/simple/ --trusted-host mirrors.aliyun.com requests beautifulsoup4 lxml playwright pandas numpy openpyxl scikit-learn matplotlib seaborn pyecharts flask
+
+playwright install
+```
+
 ---
 
 ##### 目录
